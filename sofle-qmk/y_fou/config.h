@@ -15,7 +15,7 @@
 #define QUICK_TAP_TERM 0
 #define TAPPING_TERM 225
 
-#define UNICODE_SELECTED_MODES UNICODE_MODE_WINCOMPOSE
+#define UNICODE_SELECTED_MODES UNICODE_MODE_LINUX
 
 //#define ENCODERS_PAD_A { encoder1a, encoder2a } //      colckwise: left knob, right knob
 //#define ENCODERS_PAD_B { encoder1b, encoder2b } // anti-colckwise: left knob, right knob

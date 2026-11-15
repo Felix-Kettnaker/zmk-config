@@ -81,12 +81,11 @@ const key_override_t eszett_key_override            = ko_make_basic(MOD_MASK_SHI
 //const key_override_t backspace_symbol_key_override  = ko_make_basic(MOD_MASK_SHIFT, BSPC_SYM, KC_BSPC);
 //const key_override_t delete_symbol_key_override     = ko_make_basic(MOD_MASK_SHIFT, DEL_SYM1, KC_DEL);
 
-const key_override_t **key_overrides = (const key_override_t *[]){
-	&delete_key_override,
+const key_override_t *key_overrides[] = {
+    &delete_key_override,
     &eszett_key_override,
     //&backspace_symbol_key_override,
     //&delete_symbol_key_override,
-	NULL
 };
 
 // combos
@@ -488,3 +487,42 @@ bool remember_last_key_user(uint16_t keycode, keyrecord_t* record,
 
     return true;  // Other keys can be repeated.
 }
+
+#ifdef OLED_ENABLE
+// Fixed-width 5-char strings so each write fully overwrites the previous text on the 5-column display.
+bool oled_task_user(void) {
+    if (!is_keyboard_master()) {
+        return true;
+    }
+
+    const char *base = PSTR("y fou");
+    if (layer_state_is(_GREEK)) {
+        base = PSTR("Greek");
+    } else if (layer_state_is(_QWERTZ)) {
+        base = PSTR("QWRTZ");
+    }
+    oled_set_cursor(0, 1);
+    oled_write_P(base, false);
+
+    const char *layer;
+    switch (get_highest_layer(layer_state)) {
+        case _SYMBOL:          layer = PSTR("Symbl"); break;
+        case _NUMBER_SHORTCUT: layer = PSTR("NumSc"); break;
+        case _NAVIGATION:      layer = PSTR("Navi "); break;
+        case _LNUMBER:         layer = PSTR("LNum "); break;
+        case _UMLAUT:          layer = PSTR("Umlt "); break;
+        default:               layer = PSTR("     "); break;
+    }
+    oled_set_cursor(0, 3);
+    oled_write_P(layer, false);
+
+    oled_set_cursor(0, 6);
+    if (is_caps_word_on()) {
+        oled_write_P(PSTR("CPSWD"), true);
+    } else {
+        oled_write_P(PSTR("CPSLK"), host_keyboard_led_state().caps_lock);
+    }
+
+    return false;
+}
+#endif
