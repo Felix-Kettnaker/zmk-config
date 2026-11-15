@@ -169,21 +169,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,-----------------------------------------.                            ,-----------------------------------------.
  * |      |  F11 |  F12 |  F13 |  F14 |  F15 |                            |  F16 |  F17 |  F18 |  F19 |  F20 |      |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |      |Cdeblk|Cdelne|      |      |      |                            |   /  |   *  |   8  |   9  |   ,  |   $  |
+ * |      |Cdeblk|Cdelne|      |      |      |                            |      |   7  |   8  |   9  |   ,  |   $  |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |Repeat|      |      | Space| Find | Save |  ,----.            ,----.  |   +  |   0  |   1  |   2  |   3  |Repeat|
+ * |Repeat|      |      | Space| Find | Save |  ,----.            ,----.  |   +  |   4  |   5  |   6  |   *  |Repeat|
  * |------+------+------+------+------+------| ( MUTE )          (DTTPRT) |------+------+------+------+------+------|
- * |CapsW | Undo | Redo |  Cut | Copy | Paste|  `----´            `----´  |   -  |   4  |   5  |   6  |   7  |   €  |
+ * |CapsW | Undo | Redo |  Cut | Copy | Paste|  `----´            `----´  |   -  |   1  |   2  |   3  |   /  |   €  |
  * `-------------+------+------+------|'',------.                      ,--+---.''|------+------+------+------+------'
- *               |      |select| Enter| / Space/,-----.         ,-----.\  Enter\ |   .  |   ²  |   ³  |
+ *               |      |select| Enter| / Space/,-----.         ,-----.\  Enter\ |   ²  |   0  |   ³  |
  *               '---------all----------------'/  Del /          \   .  \'----------------------------'
  *                                            '------'            '------'      */
 [_NUMBER_SHORTCUT] = LAYOUT(
   XXXXXX, KC_F11, KC_F12, KC_F13, KC_F14, KC_F15,                       KC_F6,  KC_F7,  KC_F8,  KC_F9,  KC_F10, XXXXXX,
-  XXXXXX, CDEBLCK,CDELINE,XXXXXX, XXXXXX, XXXXXX,                       KC_PSLS,KC_PAST,KC_8,   KC_9,   DE_COMM,DE_DLR,
-  QK_REP, XXXXXX, XXXXXX, KC_SPC, FIND,   SAVE,                         KC_PPLS,KC_0,   KC_1,   KC_2,   KC_3,   QK_REP,
-  CW_TOGG,UNDO,   REDO,   CUT,    COPY,   PASTE,  KC_MUTE,     XXXXXX,  KC_PMNS,KC_4,   KC_5,   KC_6,   KC_7,   DE_EURO,
-                  XXXXXX, SELALL, KC_ENT, KC_SPC, KC_DEL,      DE_DOT,  KC_ENT, DE_DOT, DE_SUP2,DE_SUP3
+  XXXXXX, CDEBLCK,CDELINE,XXXXXX, XXXXXX, XXXXXX,                       XXXXXX, KC_7,   KC_8,   KC_9,   DE_COMM,DE_DLR,
+  QK_REP, XXXXXX, XXXXXX, KC_SPC, FIND,   SAVE,                         KC_PPLS,KC_4,   KC_5,   KC_6,   KC_PAST,QK_REP,
+  CW_TOGG,UNDO,   REDO,   CUT,    COPY,   PASTE,  KC_MUTE,     XXXXXX,  KC_PMNS,KC_1,   KC_2,   KC_3,   KC_PSLS,DE_EURO,
+                  XXXXXX, SELALL, KC_ENT, KC_SPC, KC_DEL,      DE_DOT,  KC_ENT, DE_SUP2,KC_0,   DE_SUP3
 ),
 
 
@@ -213,21 +213,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,-----------------------------------------.                            ,-----------------------------------------.
  * |      |      |   X  |   Y  |   Z  |      |                            |      |      |      |      |      |      |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |   $  |   ,  |   9  |   8  |   *  |   /  |                            |      |      |      |      |      |      |
+ * |   $  |   ,  |   7  |   8  |   9  |      |                            |      |      |      |      |      |      |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |Repeat|   3  |   2  |   1  |   0  |   +  |  ,----.            ,----.  |      |      |      |      |      |      |
+ * |Repeat|   *  |   4  |   5  |   6  |   +  |  ,----.            ,----.  |      |      |      |      |      |      |
  * |------+------+------+------+------+------| ( MUTE )          (DTTPRT) |------+------+------+------+------+------|
- * |   €  |   7  |   6  |   5  |   4  |   -  |  `----´            `----´  |      |      |      |      |      |      |
+ * |   €  |   /  |   1  |   2  |   3  |   -  |  `----´            `----´  |      |      |      |      |      |      |
  * `-------------+------+------+------|'',------.                      ,--+---.''|------+------+------+------+------'
- *               |      |   ,  |      | /   .  /,-----.          ,-----.\      \ |      |      |      |
+ *               |      |   0  |      | /   .  /,-----.          ,-----.\      \ |      |      |      |
  *               '----------------------------'/  Del /          \ Space\'----------------------------'
  *                                            '------'            '------'      */
  [_LNUMBER] = LAYOUT(
   XXXXXX, XXXXXX, DE_X,   DE_Y,   DE_Z,   XXXXXX,                       XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
-  DE_DLR, DE_COMM,KC_9,   KC_8,   KC_PAST,KC_PSLS,                      XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
-  QK_REP, KC_3,   KC_2,   KC_1,   KC_0,   KC_PPLS,                      XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
-  DE_EURO,KC_7,   KC_6,   KC_5,   KC_4,   KC_PMNS,XXXXXX,       XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
-                  XXXXXX, DE_COMM,XXXXXX, DE_DOT, KC_DEL,       KC_SPC, XXXXXX, XXXXXX, XXXXXX, XXXXXX
+  DE_DLR, DE_COMM,KC_7,   KC_8,   KC_9,   XXXXXX,                       XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
+  QK_REP, KC_PAST,KC_4,   KC_5,   KC_6,   KC_PPLS,                      XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
+  DE_EURO,KC_PSLS,KC_1,   KC_2,   KC_3,   KC_PMNS,XXXXXX,       XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX, XXXXXX,
+                  XXXXXX, KC_0,   XXXXXX, DE_DOT, KC_DEL,       KC_SPC, XXXXXX, XXXXXX, XXXXXX, XXXXXX
  ),
 
 
