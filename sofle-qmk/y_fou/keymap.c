@@ -48,6 +48,7 @@ enum {
 #define PASTE LCTL(KC_V)
 #define SAVE LCTL(KC_S)
 #define FIND LCTL(KC_F)
+#define DUPL LCTL(KC_D)
 
 #define LSH_S LSFT_T(DE_S)
 #define LAL_L LALT_T(KC_L)
@@ -169,21 +170,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,-----------------------------------------.                            ,-----------------------------------------.
  * |      |  F11 |  F12 |  F13 |  F14 |  F15 |                            |  F16 |  F17 |  F18 |  F19 |  F20 |      |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |      |Cdeblk|Cdelne|      |      |      |                            |      |   7  |   8  |   9  |   ,  |   $  |
+ * |      |Cdeblk|Cdelne|      |      | Undo |                            |      |   7  |   8  |   9  |   ,  |   $  |
  * |------+------+------+------+------+------|                            |------+------+------+------+------+------|
- * |Repeat|      |      | Space| Find | Save |  ,----.            ,----.  |   +  |   4  |   5  |   6  |   *  |Repeat|
+ * |Repeat|      |SelAll| Save | Dupl | Find |  ,----.            ,----.  |   +  |   4  |   5  |   6  |   *  |Repeat|
  * |------+------+------+------+------+------| ( MUTE )          (DTTPRT) |------+------+------+------+------+------|
- * |CapsW | Undo | Redo |  Cut | Copy | Paste|  `----´            `----´  |   -  |   1  |   2  |   3  |   /  |   €  |
+ * |CapsW |      | Redo |  Cut | Copy | Paste|  `----´            `----´  |   -  |   1  |   2  |   3  |   /  |   €  |
  * `-------------+------+------+------|'',------.                      ,--+---.''|------+------+------+------+------'
- *               |      |select| Enter| / Space/,-----.         ,-----.\  Enter\ |   ²  |   0  |   ³  |
- *               '---------all----------------'/  Del /          \   .  \'----------------------------'
+ *               |      | Space| Enter| / Space/,-----.         ,-----.\  Enter\ |   ²  |   0  |   ³  |
+ *               '----------------------------'/  Del /          \   .  \'----------------------------'
  *                                            '------'            '------'      */
 [_NUMBER_SHORTCUT] = LAYOUT(
   XXXXXX, KC_F11, KC_F12, KC_F13, KC_F14, KC_F15,                       KC_F6,  KC_F7,  KC_F8,  KC_F9,  KC_F10, XXXXXX,
-  XXXXXX, CDEBLCK,CDELINE,XXXXXX, XXXXXX, XXXXXX,                       XXXXXX, KC_7,   KC_8,   KC_9,   DE_COMM,DE_DLR,
-  QK_REP, XXXXXX, XXXXXX, KC_SPC, FIND,   SAVE,                         KC_PPLS,KC_4,   KC_5,   KC_6,   KC_PAST,QK_REP,
-  CW_TOGG,UNDO,   REDO,   CUT,    COPY,   PASTE,  KC_MUTE,     XXXXXX,  KC_PMNS,KC_1,   KC_2,   KC_3,   KC_PSLS,DE_EURO,
-                  XXXXXX, SELALL, KC_ENT, KC_SPC, KC_DEL,      DE_DOT,  KC_ENT, DE_SUP2,KC_0,   DE_SUP3
+  XXXXXX, CDEBLCK,CDELINE,XXXXXX, XXXXXX, UNDO,                         XXXXXX, KC_7,   KC_8,   KC_9,   DE_COMM,DE_DLR,
+  QK_REP, XXXXXX, SELALL, SAVE,   DUPL,   FIND,                         KC_PPLS,KC_4,   KC_5,   KC_6,   KC_PAST,QK_REP,
+  CW_TOGG,XXXXXX, REDO,   CUT,    COPY,   PASTE,  KC_MUTE,     XXXXXX,  KC_PMNS,KC_1,   KC_2,   KC_3,   KC_PSLS,DE_EURO,
+                  XXXXXX, KC_SPC, KC_ENT, KC_SPC, KC_DEL,      DE_DOT,  KC_ENT, DE_SUP2,KC_0,   DE_SUP3
 ),
 
 
